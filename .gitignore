@@ -1,0 +1,17 @@
+# dependencies
+node_modules/
+admin/node_modules/
+frontend/node_modules/
+
+# builds
+.next/
+dist/
+build/
+
+# env
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/

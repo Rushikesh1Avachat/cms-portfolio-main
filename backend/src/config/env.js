@@ -1,0 +1,30 @@
+import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+dotenv.config({
+    path: path.resolve(__dirname, '../../../.env'),
+});
+
+const requiredKeys = [
+    'SUPABASE_URL',
+    'SUPABASE_SERVICE_ROLE_KEY',
+    'SUPABASE_ANON_KEY',
+    'APP_JWT_SECRET',
+    'APP_REFRESH_SECRET',
+    'APP_ADMIN_EMAIL',
+    'APP_ADMIN_PASSWORD',
+];
+
+const missing = requiredKeys.filter((key) => !process.env[key]);
+
+if (missing.length) {
+    console.warn(
+        `⚠️  Missing environment variables: ${missing.join(
+            ', '
+        )}. Backend may not function correctly.`
+    );
+}
